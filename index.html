@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Technician Comprehensive Mastery Test</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
+        .header { background-color: #2c3e50; color: white; padding: 25px; border-radius: 8px; text-align: center; margin-bottom: 30px; }
+        .header h1 { margin: 0 0 10px 0; font-size: 1.8em; }
+        .header p { margin: 0; font-size: 1em; opacity: 0.9; }
+        #welcome-screen { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .input-group { margin: 20px 0; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .input-group input { width: 80%; max-width: 300px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; }
+        .progress-container { width: 100%; background-color: #ddd; border-radius: 10px; margin-bottom: 20px; display: none; }
+        .progress-bar { height: 20px; background-color: #27ae60; width: 0%; border-radius: 10px; transition: width 0.3s; }
+        .question-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: none; }
+        .question-card.active { display: block; }
+        .option { display: block; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background-color: #ecf0f1; }
+        .option.selected { background-color: #3498db; color: white; border-color: #2980b9; }
+        .btn-nav { background-color: #2c3e50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; font-size: 1em; }
+        .btn-nav:disabled { background-color: #95a5a6; }
+        #results-screen { display: none; background: white; padding: 30px; border-radius: 8px; text-align: center; }
+        .rationale { display: none; margin-top: 15px; padding: 15px; background-color: #e8f6f3; border-left: 5px solid #1abc9c; font-size: 0.9em; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Nurse Technician Test Mastery</h1>
+    <p>Days 1, 2, 3 & 4: Fundamentals, A&P, Common Conditions, Basic Nursing Skills, and Infection Control</p>
+</div>
+
+<div id="welcome-screen">
+    <h2>Welcome to Test Mastery</h2>
+    <div class="input-group">
+        <label for="user-name">Enter Your Name:</label>
+        <input type="text" id="user-name" placeholder="John Doe, Tech">
+    </div>
+    <button class="btn-nav" onclick="startExam()">Start Exam</button>
+</div>
+
+<div class="progress-container" id="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+</div>
+
+<div id="quiz-container">
+</div>
+
+<div id="results-screen">
+    <h2>Exam Complete</h2>
+    <p id="candidate-name"></p>
+    <p id="score-text"></p>
+    <button class="btn-nav" onclick="location.reload()">Restart Exam</button>
+</div>
+
+<script>
+    const questions = [
+        // --- Day 1: Fundamentals of Care & Patient Safety ---
+        {
+            q: "A nurse technician is preparing to perform hand hygiene before a routine patient dressing change. According to the World Health Organization (WHO), what is the minimum recommended duration for rubbing hands with soap and water?",
+            options: [
+                "5 to 10 seconds",
+                "20 to 30 seconds",
+                "60 to 90 seconds",
+                "3 minutes"
+            ],
+            correct: 1,
+            rationale: "Effective friction and soap coverage require at least 20 seconds to significantly reduce the microbial load on the skin."
+        },
+        {
+            q: "While taking the vital signs of an adult patient, the nurse technician notes a pulse rate of 115 beats per minute. Which term should the technician use to document this finding?",
+            options: [
+                "Bradycardia",
+                "Eupnea",
+                "Tachycardia",
+                "Hypertension"
+            ],
+            correct: 2,
+            rationale: "A normal adult heart rate is 60–100 bpm. Anything above 100 bpm is classified as tachycardia; below 60 bpm is bradycardia."
+        },
+        {
+            q: "To prevent the development of Pressure Ulcers (Pressure Injuries) in a bedridden patient, the nurse technician should ensure the patient is repositioned at least every:",
+            options: [
+                "1 hour",
+                "2 hours",
+                "4 hours",
+                "8 hours"
+            ],
+            correct: 1,
+            rationale: "Standard protocol for pressure relief in bedbound patients is turning every 2 hours to prevent prolonged ischemia to bony prominences."
+        },
+        {
+            q: "When moving a patient from the bed to a stretcher, which body mechanics principle should the nurse technician apply to prevent self-injury?",
+            options: [
+                "Bend at the waist to use back muscles.",
+                "Keep the feet close together for stability.",
+                "Keep the weight of the patient as far away from the body as possible.",
+                "Keep the back straight and bend at the knees to use leg muscles."
+            ],
+            correct: 3,
+            rationale: "Using the large muscles of the legs rather than the small muscles of the back prevents strain and musculoskeletal injuries."
+        },
+        {
+            q: "A patient is on Droplet Precautions for suspected seasonal influenza. Which personal protective equipment (PPE) is required for the nurse technician when entering the room to provide direct care?",
+            options: [
+                "N95 respirator and gloves",
+                "Surgical mask and gloves",
+                "Gown, gloves, and shoe covers only",
+                "No PPE is required unless touching body fluids"
+            ],
+            correct: 1,
+            rationale: "Droplets are larger and travel shorter distances than airborne particles. A standard surgical mask is sufficient for droplet protection."
+        },
+        {
+            q: "When preparing to administer a medication, the nurse technician must verify the 'Five Rights' of medication administration. Which of the following is included in these rights?",
+            options: [
+                "Right Room, Right Cost, Right Equipment.",
+                "Right Patient, Right Drug, Right Dose, Right Route, Right Time.",
+                "Right Diagnosis, Right Relative, Right Ward.",
+                "Right Physician, Right Insurance, Right Diet."
+            ],
+            correct: 1,
+            rationale: "These five rights are the foundation of medication safety and must be checked three times before administration to prevent errors."
+        },
+        {
+            q: "A nurse technician is taking an oral temperature on a patient who has just finished drinking a cup of hot coffee. Which action should the technician take to ensure an accurate reading?",
+            options: [
+                "Take the temperature immediately and subtract 1°C.",
+                "Wait 20 to 30 minutes before measuring the temperature.",
+                "Use the axillary route instead and add 2°C.",
+                "Blow cold air into the patient’s mouth for one minute first."
+            ],
+            correct: 1,
+            rationale: "Hot or cold liquids temporarily alter the temperature of the oral tissues. Waiting allows the mouth to return to its baseline temperature."
+        },
+        {
+            q: "Which of the following is the most effective way for a nurse technician to prevent the spread of Healthcare-Associated Infections (HAIs)?",
+            options: [
+                "Ensuring the patient takes all prescribed antibiotics.",
+                "Performing consistent and thorough hand hygiene.",
+                "Keeping all windows in the patient’s room closed.",
+                "Wearing a double pair of gloves for all patient contact."
+            ],
+            correct: 1,
+            rationale: "Hand hygiene is globally recognized as the single most important practice to stop the transmission of pathogens between patients."
+        },
+        {
+            q: "A patient is at high risk for Falls. Which intervention should the nurse technician implement as part of a standard fall prevention protocol?",
+            options: [
+                "Keep the bed in the highest position to make it easier for the patient to stand.",
+                "Ensure the call bell is within the patient's reach at all times.",
+                "Keep all four side rails up to prevent the patient from getting out of bed.",
+                "Turn off all lights in the room at night so the patient sleeps better."
+            ],
+            correct: 1,
+            rationale: "Keeping the call bell close allows the patient to ask for help before attempting to move on their own, significantly reducing fall risk."
+        },
+        {
+            q: "While assisting a patient with a bed bath, the technician notices a new area of redness on the patient's heel that does not disappear when pressed. What is the priority action?",
+            options: [
+                "Massage the reddened area to improve blood flow.",
+                "Apply a hot water bottle to the area.",
+                "Report the finding to the registered nurse (RN) immediately.",
+                "Rub the area with alcohol to disinfect the skin."
+            ],
+            correct: 2,
+            rationale: "Non-blanchable redness indicates a Stage 1 Pressure Injury. Massage is contraindicated as it can cause further tissue damage; reporting allows for a plan of care."
+        },
+        {
+            q: "A nurse technician is documenting a patient's liquid intake. The patient drank 4 ounces of apple juice and 6 ounces of water. How many milliliters (mL) should the technician record in the intake and output (I&O) flow sheet?",
+            options: [
+                "150 mL",
+                "300 mL",
+                "450 mL",
+                "600 mL"
+            ],
+            correct: 1,
+            rationale: "1 ounce is approximately 30 mL. Total intake was 10 ounces (10×30=300 mL). Accurate I&O is critical for patients with heart or kidney issues."
+        },
+        {
+            q: "While using an electric vitals machine, the nurse technician notices the power cord is frayed and sparking slightly. What is the immediate priority action?",
+            options: [
+                "Finish taking the patient's blood pressure quickly.",
+                "Unplug the machine using the plastic plug head and remove it from service.",
+                "Wrap the frayed wire with medical tape.",
+                "Tell the patient not to touch the wire."
+            ],
+            correct: 1,
+            rationale: "Frayed wires are a fire and shock hazard. Faulty equipment must be removed immediately and labeled 'Do Not Use' according to hospital policy."
+        },
+        {
+            q: "The nurse technician finds a patient lying on the floor next to the bed. After ensuring the scene is safe, what is the technician's first clinical action?",
+            options: [
+                "Help the patient get back into bed immediately.",
+                "Assess the patient for responsiveness and stay with them while calling for help.",
+                "Run to the nursing station to find the doctor.",
+                "Go get a wheelchair to transport the patient to X-ray."
+            ],
+            correct: 1,
+            rationale: "Never move a patient after a fall until they have been assessed for injury. Staying with the patient ensures their safety while the RN is notified."
+        },
+        {
+            q: "Which of the following is an example of an objective observation that a nurse technician should document in the medical record?",
+            options: [
+                "The patient seems very angry today.",
+                "The patient says they have a headache.",
+                "The patient has a 2 cm bruise on the right forearm.",
+                "The patient appears to be in a lot of pain."
+            ],
+            correct: 2,
+            rationale: "Objective data is what you can see, hear, feel, or measure (facts). Subjective data is what the patient feels or what the nurse 'thinks' is happening."
+        },
+        {
+            q: "When providing oral care to an unconscious patient, which position is safest to prevent the patient from inhaling (aspirating) fluids?",
+            options: [
+                "Supine (flat on their back).",
+                "Side-lying (Lateral) with the head turned to the side.",
+                "Trendelenburg (head lower than feet).",
+                "High-Fowler's (sitting straight up)."
+            ],
+            correct: 1,
+            rationale: "Placing an unconscious patient on their side allows secretions to drain out of the mouth by gravity rather than down into the lungs."
+        },
+        {
+            q: "A nurse technician is assisting a patient with left-sided weakness to walk using a cane. On which side should the technician instruct the patient to hold the cane?",
+            options: [
+                "On the left (weak) side to provide direct support.",
+                "On the right (strong) side to widen the base of support.",
+                "In whichever hand the patient feels more comfortable.",
+                "The patient should hold the cane with both hands in front of them."
+            ],
+            correct: 1,
+            rationale: "The cane is held on the 'strong' side. It moves forward at the same time as the 'weak' leg to shift weight away from the affected side and improve balance."
+        },
+        {
+            q: "Which medical term should the nurse technician use to document that a patient is experiencing difficulty breathing?",
+            options: [
+                "Apnea",
+                "Dyspnea",
+                "Orthopnea",
+                "Tachypnea"
+            ],
+            correct: 1,
+            rationale: "Dys- (difficult/painful) and -pnea (breathing). Apnea means no breathing; Orthopnea is difficulty breathing while lying flat; Tachypnea is fast breathing."
+        },
+        {
+            q: "When performing perineal care for a female patient, which direction should the nurse technician wipe to prevent introducing bacteria into the urinary tract?",
+            options: [
+                "From back to front (rectum to pubis).",
+                "From front to back (pubis to rectum).",
+                "In a circular motion around the labia.",
+                "It does not matter as long as soap is used."
+            ],
+            correct: 1,
+            rationale: "Wiping 'clean to dirty' (front to back) prevents E. coli and other fecal bacteria from entering the urethra, reducing the risk of Urinary Tract Infections (UTIs)."
+        },
+        {
+            q: "A patient is being placed in Fowler’s position. How should the nurse technician adjust the bed?",
+            options: [
+                "The head of the bed is raised to an angle between 45° and 60°.",
+                "The foot of the bed is raised higher than the head of the bed.",
+                "The bed is kept completely flat with the patient on their stomach.",
+                "The head of the bed is lowered to 15° below the level of the heart."
+            ],
+            correct: 0,
+            rationale: "Fowler's position is used to improve expansion of the lungs and decrease the work of breathing. Semi-Fowler's is 30°–45°; High-Fowler's is 60°–90°."
+        },
+        {
+            q: "The nurse technician is assigned to weigh a patient with congestive heart failure (CHF) every morning. What is the most important factor to ensure the weight is accurate and comparable to yesterday’s?",
+            options: [
+                "Weigh the patient at the same time using the same scale and similar clothing.",
+                "Weigh the patient immediately after they finish their breakfast.",
+                "Ask the patient how much they think they weigh before starting.",
+                "Weigh the patient only if they feel strong enough to stand."
+            ],
+            correct: 0,
+            rationale: "For CHF patients, weight changes reflect fluid status. Using the same conditions ensures that any weight gain is due to fluid retention rather than external variables."
+        },
+        {
+            q: "The nurse technician enters a room and finds a fire starting in a trash can. Which acronym should the technician follow to prioritize actions during a fire emergency?",
+            options: [
+                "PASS",
+                "RACE",
+                "ABCD",
+                "RICE"
+            ],
+            correct: 1,
+            rationale: "RACE stands for Rescue (anyone in danger), Alarm (pull the box), Contain (close doors), and Extinguish. PASS is for using the extinguisher itself."
+        },
+        {
+            q: "A patient is on a Clear Liquid Diet. Which of the following items is the nurse technician permitted to provide to this patient?",
+            options: [
+                "Orange juice with pulp",
+                "Vanilla ice cream",
+                "Apple juice or chicken broth",
+                "Cream of mushroom soup"
+            ],
+            correct: 2,
+            rationale: "Clear liquids are those you can see through at room temperature. Pulp, dairy, and 'creamed' items are considered full liquids or solid food."
+        },
+        {
+            q: "When providing a bed bath to an elderly patient, the nurse technician should be particularly careful because aging skin:",
+            options: [
+                "Becomes thicker and more resistant to injury.",
+                "Loses elasticity and becomes more fragile and thin.",
+                "Produces more oil, making it less likely to dry out.",
+                "Has increased blood flow, leading to faster healing."
+            ],
+            correct: 1,
+            rationale: "Elderly skin has less subcutaneous fat and moisture. Harsh scrubbing or hot water can easily cause 'skin tears' or irritation."
+        },
+        {
+            q: "A nurse technician is assigned to assist a patient with a weakened right arm to put on a front-opening gown. What is the correct procedure?",
+            options: [
+                "Put the gown on the left arm first, then the right.",
+                "Put the gown on the right arm first, then the left.",
+                "It does not matter which arm is dressed first.",
+                "The patient should not wear a gown with a weak arm."
+            ],
+            correct: 1,
+            rationale: "To dress, you 'start with the weak' (put the sleeve on the affected arm first). To undress, you 'start with the strong' (remove the sleeve from the unaffected arm first)."
+        },
+        {
+            q: "A patient offers a nurse technician a cash tip of $50 as a 'thank you' for the excellent care provided. What is the most appropriate professional response?",
+            options: [
+                "Accept the money and put it in the staff breakroom fund.",
+                "Politely decline the gift, explaining that it is against hospital policy.",
+                "Accept the money but report it to the supervisor later.",
+                "Ask the patient to give the money to the nurse instead."
+            ],
+            correct: 1,
+            rationale: "Accepting money from patients is a boundary violation and is prohibited by most healthcare institutions. A verbal 'thank you' or a note is the appropriate way to accept gratitude."
+        },
+
+        // --- Day 2: Anatomy, Physiology, & Common Medical Conditions ---
+        {
+            q: "A nurse technician is assisting a patient with a fractured femur. Which part of the body is the technician helping to protect?",
+            options: [
+                "The upper arm bone.",
+                "The thigh bone (the longest bone in the body).",
+                "The kneecap.",
+                "The collarbone."
+            ],
+            correct: 1,
+            rationale: "The femur is the thigh bone and the longest, strongest bone in the human body."
+        },
+        {
+            q: "A patient is diagnosed with Pneumonia. The technician understands that this condition primarily affects which part of the respiratory system where gas exchange occurs?",
+            options: [
+                "The Trachea (windpipe).",
+                "The Alveoli (air sacs).",
+                "The Larynx (voice box).",
+                "The Esophagus."
+            ],
+            correct: 1,
+            rationale: "Pneumonia is an infection that inflames the air sacs (alveoli) in one or both lungs, which may fill with fluid or pus."
+        },
+        {
+            q: "The technician is caring for a patient with Dysphagia. What is the most important safety intervention during mealtime?",
+            options: [
+                "Encouraging the patient to eat as fast as possible.",
+                "Keeping the patient in a flat, supine position while eating.",
+                "Monitoring the patient for coughing or choking and ensuring they sit upright.",
+                "Providing a straw for all thin liquids to increase speed."
+            ],
+            correct: 2,
+            rationale: "Dysphagia means difficulty swallowing. Keeping the patient upright and monitoring for signs of aspiration reduces the risk of food or liquids entering the airway."
+        },
+        {
+            q: "When a patient has Hypertension, which organ system is under increased pressure and at higher risk for long-term damage?",
+            options: [
+                "The Integumentary system (skin).",
+                "The Cardiovascular system (heart and blood vessels).",
+                "The Skeletal system (bones).",
+                "The Sensory system (ears)."
+            ],
+            correct: 1,
+            rationale: "Hypertension (high blood pressure) places increased mechanical stress on the heart and the walls of the blood vessels, risking long-term cardiovascular damage."
+        },
+        {
+            q: "A patient with Diabetes Mellitus has a very low blood glucose level (Hypoglycemia). Which of the following signs should the technician watch for?",
+            options: [
+                "Slow, bounding pulse.",
+                "Shaky, sweaty, and cool, clammy skin.",
+                "Flushed, dry, hot skin.",
+                "Elevated, dry mucus membranes."
+            ],
+            correct: 1,
+            rationale: "Symptoms of hypoglycemia include shakiness, diaphoresis (sweating), anxiety, and cold, clammy skin due to adrenaline release."
+        },
+        {
+            q: "Which of the following functions does the large intestine (colon) primarily perform?",
+            options: [
+                "Digest and absorb proteins and fats.",
+                "Absorb water and electrolytes to form feces.",
+                "Filter waste products from the blood.",
+                "Produce bile to break down fats."
+            ],
+            correct: 1,
+            rationale: "The primary function of the large intestine is to absorb water and salts from the remaining indigestible food matter and pass waste material."
+        },
+        {
+            q: "What is the function of red blood cells in the circulatory system?",
+            options: [
+                "To fight bacterial and viral infections.",
+                "To carry oxygen to all parts of the body.",
+                "To initiate the blood clotting process.",
+                "To produce hormones for metabolism."
+            ],
+            correct: 1,
+            rationale: "Red blood cells contain hemoglobin, which binds to oxygen from the lungs and transports it throughout the body."
+        },
+        {
+            q: "A patient with Asthma is experiencing an acute attack. What physiological reaction is occurring in the airway?",
+            options: [
+                "Abnormal relaxation of the airway muscles.",
+                "Inflammation and constriction of the bronchioles, making it hard to breathe.",
+                "Destruction of the alveoli.",
+                "Severe dehydration of the trachea."
+            ],
+            correct: 1,
+            rationale: "Asthma causes the airways to become inflamed and narrowed, accompanied by excessive mucus production."
+        },
+        {
+            q: "When the liver is damaged or diseased, it can affect the processing of bilirubin. What clinical sign should the technician look for?",
+            options: [
+                "Cyanosis (blue skin).",
+                "Jaundice (yellow skin and sclera).",
+                "Pallor (pale skin).",
+                "Erythema (redness)."
+            ],
+            correct: 1,
+            rationale: "Bilirubin is a yellowish substance produced in the liver. When the liver is damaged, it builds up in the body and causes yellowing of the skin and eyes."
+        },
+        {
+            q: "What is the primary role of the kidneys in the urinary system?",
+            options: [
+                "To pump blood continuously.",
+                "To filter waste products and excess fluid from the blood.",
+                "To store bile for digestion.",
+                "To exchange oxygen and carbon dioxide."
+            ],
+            correct: 1,
+            rationale: "The kidneys are the body's main filtration system, removing waste and extra fluids through urine excretion."
+        },
+        {
+            q: "A patient is experiencing 'Bradypnea'. The technician knows this refers to which vital sign?",
+            options: [
+                "A low body temperature.",
+                "A slow pulse/heart rate.",
+                "A low respiratory rate.",
+                "Low blood pressure."
+            ],
+            correct: 2,
+            rationale: "Bradypnea denotes an abnormally slow rate of breathing (below the normal range of 12-20 breaths/min for an adult)."
+        },
+        {
+            q: "A patient with severe peripheral arterial disease (PAD) is admitted to the medical unit. Which observation by the technician is most important?",
+            options: [
+                "Checking whether the patient is wearing a watch.",
+                "Checking the patient's feet for signs of coldness or absent pulses.",
+                "Checking the patient's oral cavity for dryness.",
+                "Checking the patient's respiratory rhythm."
+            ],
+            correct: 1,
+            rationale: "PAD affects peripheral circulation; assessing extremity perfusion (temperature, pulses, and color) is a critical safety intervention."
+        },
+        {
+            q: "A patient with benign prostatic hyperplasia (BPH) is most likely to experience which symptom?",
+            options: [
+                "Frequent urination and difficulty initiating a urine stream.",
+                "Complete loss of sensation in the lower extremities.",
+                "High fever and productive cough.",
+                "Increased blood pressure."
+            ],
+            correct: 0,
+            rationale: "An enlarged prostate compresses the urethra, causing difficulty in passing urine and increased urinary frequency."
+        },
+        {
+            q: "When a patient has a colostomy, the nurse technician's role involves:",
+            options: [
+                "Prescribing irrigation fluids and schedules.",
+                "Changing the bag, maintaining appliance hygiene, and checking skin integrity.",
+                "Reconnecting the bowel to the anus.",
+                "Performing surgical repositioning of the stoma."
+            ],
+            correct: 1,
+            rationale: "The technician's role in ostomy care includes changing the bag, checking for skin irritation, and observing output."
+        },
+        {
+            q: "In which condition does the heart muscle weaken, causing it to fail to pump blood efficiently throughout the body?",
+            options: [
+                "Pneumothorax",
+                "Congestive Heart Failure (CHF)",
+                "Appendicitis",
+                "Renal Calculi"
+            ],
+            correct: 1,
+            rationale: "Congestive heart failure is a condition in which the heart's pumping power is weaker than normal."
+        },
+        {
+            q: "A patient is suspected to have Osteoarthritis. This condition primarily involves the degeneration of which tissue?",
+            options: [
+                "Skeletal muscle.",
+                "Joint cartilage.",
+                "Nerve sheaths.",
+                "Red blood cell membranes."
+            ],
+            correct: 1,
+            rationale: "Osteoarthritis is a degenerative joint disease affecting the protective cartilage at the ends of bones."
+        },
+        {
+            q: "What is the primary function of platelets (thrombocytes) in the blood?",
+            options: [
+                "To carry hormones.",
+                "To transport carbon dioxide.",
+                "To initiate blood clotting and prevent bleeding.",
+                "To defend against parasites."
+            ],
+            correct: 2,
+            rationale: "Platelets are small cell fragments that help the blood clot to prevent excessive bleeding from an injury."
+        },
+        {
+            q: "Which term is used to describe low levels of oxygen in the tissues and extremities?",
+            options: [
+                "Hyperglycemia",
+                "Cyanosis",
+                "Jaundice",
+                "Hypertension"
+            ],
+            correct: 1,
+            rationale: "Cyanosis is a bluish or purplish cast to the skin resulting from poor circulation or inadequate oxygenation of the blood."
+        },
+        {
+            q: "A patient has a high amount of sugar in their blood and urine. Which condition does this indicate?",
+            options: [
+                "Hypoglycemia",
+                "Diabetes Mellitus",
+                "Renal failure",
+                "Asthma"
+            ],
+            correct: 1,
+            rationale: "Diabetes mellitus is characterized by hyperglycemia (high blood sugar) resulting from defects in insulin secretion, action, or both."
+        },
+        {
+            q: "A patient with a burn injury on their arms and legs is classified based on the extent of the burn. Which layer of the skin acts as the first barrier of defense?",
+            options: [
+                "Subcutaneous tissue.",
+                "Dermis.",
+                "Epidermis.",
+                "Muscle layer."
+            ],
+            correct: 2,
+            rationale: "The epidermis is the outermost layer of the skin, which forms a protective wrapping over the body's surface."
+        },
+        {
+            q: "The medical term for chest pain due to inadequate blood flow and oxygen to the heart muscle is:",
+            options: [
+                "Dyspnea",
+                "Angina pectoris",
+                "Bradypnea",
+                "Apnea"
+            ],
+            correct: 1,
+            rationale: "Angina is a type of chest pain caused by reduced blood flow to the heart."
+        },
+        {
+            q: "Which of the following conditions is an acute inflammation of the appendix?",
+            options: [
+                "Cholecystitis",
+                "Appendicitis",
+                "Pneumonia",
+                "Pancreatitis"
+            ],
+            correct: 1,
+            rationale: "Appendicitis is a medical emergency involving inflammation of the appendix."
+        },
+        {
+            q: "When caring for a patient experiencing a seizure, the nurse technician should:",
+            options: [
+                "Hold the patient's limbs down forcefully.",
+                "Insert a wooden tongue depressor into the mouth.",
+                "Clear the surrounding area, protect the patient's head, and turn them to the side.",
+                "Give the patient a glass of water."
+            ],
+            correct: 2,
+            rationale: "Protecting the patient from injury and maintaining a clear airway by turning them to the side are standard first-aid seizure protocols."
+        },
+        {
+            q: "Which of the following describes the function of white blood cells?",
+            options: [
+                "Transport nutrients.",
+                "Defend the body against infections and diseases.",
+                "Maintain body temperature.",
+                "Carry away waste."
+            ],
+            correct: 1,
+            rationale: "White blood cells (leukocytes) are part of the immune system and protect the body against infectious diseases."
+        },
+        {
+            q: "What is the medical term for the coughing up of blood from the respiratory tract?",
+            options: [
+                "Hematuria",
+                "Hemoptysis",
+                "Hematemesis",
+                "Melena"
+            ],
+            correct: 1,
+            rationale: "Hemoptysis is the coughing up of blood or blood-stained mucus from the bronchi, larynx, trachea, or lungs."
+        },
+
+        // --- Day 3: Basic Nursing Skills & Daily Living Assistance ---
+        {
+            q: "A nurse technician is preparing to transfer a patient from the bed to a chair. The patient is capable of bearing some weight but is unsteady. Which safety device should the technician use to maintain control during the stand-and-pivot transfer?",
+            options: [
+                "A mechanical lift (Hoyer lift).",
+                "A transfer (gait) belt.",
+                "A sliding board.",
+                "A set of bed sheets used as a sling."
+            ],
+            correct: 1,
+            rationale: "A gait belt provides a secure point of contact to steady an unsteady patient during transitions."
+        },
+        {
+            q: "When providing a bed bath to a patient, in what order should the nurse technician wash the body parts to maintain the best infection control?",
+            options: [
+                "Feet, legs, then face.",
+                "Back, buttocks, then chest.",
+                "Face, arms, trunk, legs, then perineal area.",
+                "Perineal area, then face and neck."
+            ],
+            correct: 2,
+            rationale: "Washing from the cleanest areas to the dirtiest areas (face to perineum) minimizes the spread of bacteria."
+        },
+        {
+            q: "The nurse technician is assisting a patient with visual impairment to eat their meal. Which method is most effective for describing the location of food on the plate?",
+            options: [
+                "Using the numbers on a clock face (e.g., \"The meat is at 6 o'clock\").",
+                "Pointing to the food and saying \"It is right here.\"",
+                "Moving the patient's hand to touch each food item.",
+                "Mixing all the food together so the patient doesn't have to find items."
+            ],
+            correct: 0,
+            rationale: "Using the clock-face method gives a standardized orientation for visually impaired patients."
+        },
+        {
+            q: "While performing passive Range of Motion (ROM) exercises for a patient’s elbow, the technician should stop the movement immediately if:",
+            options: [
+                "The patient's skin becomes slightly pink.",
+                "The patient complains of pain or the technician feels resistance.",
+                "The patient's breathing is regular.",
+                "The movement causes the patient to change their body position."
+            ],
+            correct: 1,
+            rationale: "Pain or resistance during passive ROM indicates a potential injury or limit to joint movement; the movement must cease immediately."
+        },
+        {
+            q: "A patient with a Foley catheter requires perineal care. Which action should the technician take to prevent infection?",
+            options: [
+                "Disconnect the catheter to wash the tubing.",
+                "Wash the catheter tubing away from the meatus (downward).",
+                "Pull on the catheter to clean the meatus.",
+                "Apply talcum powder around the insertion site."
+            ],
+            correct: 1,
+            rationale: "Washing downward along the catheter tubing away from the body prevents pushing bacteria into the urinary tract."
+        },
+        {
+            q: "When assisting a weak patient with shaving using a safety razor, the nurse technician should:",
+            options: [
+                "Shave in the direction of hair growth.",
+                "Shave against the direction of hair growth.",
+                "Press down firmly to ensure a close shave.",
+                "Apply alcohol immediately before shaving."
+            ],
+            correct: 0,
+            rationale: "Shaving in the direction of hair growth reduces skin irritation and prevents ingrown hairs and razor burn."
+        },
+        {
+            q: "Which precaution must the nurse technician take when changing the bed linens of a patient with open skin lesions?",
+            options: [
+                "Shake the linens to remove loose skin cells.",
+                "Roll the linens away from the body, keeping soiled items inside.",
+                "Throw used linens on the floor.",
+                "Wear only one pair of sterile gloves."
+            ],
+            correct: 1,
+            rationale: "Rolling the linen inward prevents the spread of infectious particles into the room."
+        },
+        {
+            q: "Before feeding a patient, what is the most important step the nurse technician must take to prevent aspiration?",
+            options: [
+                "Verify the patient has brushed their teeth.",
+                "Check the diet order and ensure the head of the bed is elevated to 60–90 degrees.",
+                "Offer a large glass of ice water.",
+                "Ensure the room is completely quiet."
+            ],
+            correct: 1,
+            rationale: "Elevation of the head prevents reflux and facilitates safe swallowing."
+        },
+        {
+            q: "A patient on a low-sodium diet is served a meal tray. Which food item should the technician question if found on the tray?",
+            options: [
+                "Fresh green beans.",
+                "Canned tomato soup.",
+                "Baked skinless chicken breast.",
+                "Steamed white rice."
+            ],
+            correct: 1,
+            rationale: "Canned soups are often very high in sodium compared to fresh foods."
+        },
+        {
+            q: "A patient's dentures are not being worn. What is the correct protocol for storing them?",
+            options: [
+                "Wrap them in a dry paper towel.",
+                "Place them in a labeled denture cup filled with cold water or cleansing solution.",
+                "Leave them on the over-bed table.",
+                "Place them in a cup of hot water to sterilize."
+            ],
+            correct: 1,
+            rationale: "Water prevents the denture material from warping and prevents the dentures from being misplaced."
+        },
+        {
+            q: "When providing foot care for a patient with Diabetes, which action is restricted from the technician's scope of practice?",
+            options: [
+                "Washing the feet and applying a moisturizing lotion.",
+                "Inspecting the skin between the toes for cracks.",
+                "Cutting or clipping the toenails.",
+                "Drying the feet thoroughly."
+            ],
+            correct: 2,
+            rationale: "Cutting toenails on diabetic patients carries a high risk of causing an accidental break in the skin, which can lead to hard-to-heal ulcers and infections."
+        },
+        {
+            q: "When using a pulse oximeter, what factor might cause an inaccurate, false reading?",
+            options: [
+                "The patient's fingers are warm.",
+                "The patient is wearing dark, opaque nail polish.",
+                "The room temperature is normal.",
+                "The device is placed on the earlobe."
+            ],
+            correct: 1,
+            rationale: "Opaque or dark nail polish blocks the light emitted by the sensor, leading to false or low SpO2 measurements."
+        },
+        {
+            q: "A patient is receiving oxygen via a nasal cannula at 3 L/min. To prevent mucosal drying, the technician should observe for the presence of:",
+            options: [
+                "An increased pulse rate.",
+                "A humidifier bottle connected to the flowmeter.",
+                "High respiratory rates.",
+                "Skin breakdown behind the ears."
+            ],
+            correct: 1,
+            rationale: "Humidification provides moisture, preventing irritation and drying of the nasal passages."
+        },
+        {
+            q: "What is the primary purpose of using a draw sheet or slide sheet when turning a patient?",
+            options: [
+                "To lift the patient's legs.",
+                "To reduce friction and shearing forces on the patient's skin.",
+                "To keep the patient warm during the procedure.",
+                "To measure the patient's weight."
+            ],
+            correct: 1,
+            rationale: "Slide sheets reduce the friction and shearing force that occurs when dragging a patient's skin across linen."
+        },
+        {
+            q: "What is the correct way for the technician to measure a patient's height in bed?",
+            options: [
+                "Measure from the top of the head to the bottom of the feet using a tape measure while the patient is flat.",
+                "Estimate the patient's height based on their weight.",
+                "Ask the patient for their height.",
+                "Measure only when the patient is standing, using a vertical stadiometer."
+            ],
+            correct: 0,
+            rationale: "For bedridden patients, direct tape measurement from crown to heel is used."
+        },
+        {
+            q: "The nurse technician is assigned to measure the intake and output (I&O) for a patient. Which item is not considered an intake fluid?",
+            options: [
+                "Broth and gelatin.",
+                "Ice chips and water.",
+                "Intravenous (IV) fluids.",
+                "Solid meatloaf."
+            ],
+            correct: 3,
+            rationale: "Solid foods and meatloaf are not considered liquid intake on an I&O record."
+        },
+        {
+            q: "When a patient ambulates with a walker, the nurse technician should make sure the patient:",
+            options: [
+                "Lifts the walker ahead of them rather than sliding or dragging it.",
+                "Pushes the walker before they take a step.",
+                "Leans their full weight on the front wheel.",
+                "Keeps both feet together inside the walker."
+            ],
+            correct: 0,
+            rationale: "Lifting the walker forward maintains the correct base of support."
+        },
+        {
+            q: "The nurse technician is monitoring a patient on strict fluid restriction (1,000 mL/day). The day shift team has already used 900 mL. What is the priority action?",
+            options: [
+                "Provide another large glass of water to keep the patient hydrated.",
+                "Notify the nurse in charge and communicate the remaining fluid limit clearly to the team.",
+                "Ignore the limit since the patient is thirsty.",
+                "Add fluid to the record without communicating it."
+            ],
+            correct: 1,
+            rationale: "Exceeding the fluid restriction can result in heart failure or edema; keeping the team informed prevents accidental fluid overload."
+        },
+        {
+            q: "When an adult patient begins to fall while walking with the nurse technician, what should the technician do?",
+            options: [
+                "Try to catch the patient by holding them upright.",
+                "Allow the patient to slide down the technician's leg to the floor, protecting their head.",
+                "Push the patient away to avoid contact.",
+                "Run away to seek help."
+            ],
+            correct: 1,
+            rationale: "Easing the patient to the floor reduces the impact of the fall and protects the head and spine."
+        },
+        {
+            q: "Before weighing a patient using a standing balance scale, what action must the nurse technician perform to ensure accuracy?",
+            options: [
+                "Add an extra sheet to the balance pan.",
+                "Balance the scale to zero before the patient steps on it.",
+                "Oil the mechanical joints of the scale.",
+                "Have the patient hold an object of known weight."
+            ],
+            correct: 1,
+            rationale: "Zeroing the scale ensures no baseline measurement errors."
+        },
+        {
+            q: "When communicating with an elderly patient who has a hearing aid, the technician should:",
+            options: [
+                "Shout loudly from the doorway.",
+                "Speak clearly at a normal volume while facing the patient.",
+                "Use complex medical jargon to verify cognitive function.",
+                "Turn off the lights."
+            ],
+            correct: 1,
+            rationale: "Facing the patient ensures they can use visual cues and avoids sound distortion."
+        },
+        {
+            q: "When assisting a patient with elimination using a bedpan, what is the most appropriate action by the technician to make it easier for the patient?",
+            options: [
+                "Keep the bed entirely flat.",
+                "Elevate the head of the bed to a semi-Fowler's position to mimic the natural sitting position.",
+                "Turn the patient into a prone position.",
+                "Raise the foot of the bed."
+            ],
+            correct: 1,
+            rationale: "Elevation of the bed aids in the use of abdominal muscles for defecation/micturition."
+        },
+        {
+            q: "When cleaning a patient's glasses, which material should the nurse technician use?",
+            options: [
+                "A paper towel.",
+                "A soft microfiber lens cloth or clean warm water.",
+                "Isopropyl alcohol wipes.",
+                "Dry cotton gauze."
+            ],
+            correct: 1,
+            rationale: "Microfiber prevents scratching and spotting on specialized glass or plastic lenses."
+        },
+        {
+            q: "When a patient has a nasogastric (NG) tube, the nurse technician's responsibilities generally include:",
+            options: [
+                "Inserting the NG tube into the stomach.",
+                "Checking tube placement by aspirating stomach acid.",
+                "Verifying external length, maintaining oral hygiene, and securing the tape.",
+                "Administering complex medications via the tube."
+            ],
+            correct: 2,
+            rationale: "The technician's role focuses on the comfort and cleanliness of the area, while checking position/administering meds is an RN-level competency."
+        },
+        {
+            q: "When calculating body mass index (BMI) or medication dosages, why is an accurate height measurement required?",
+            options: [
+                "To determine how much water the patient drinks.",
+                "Height is an essential component for calculating body surface area and medication dosages.",
+                "To assist with daily bed adjustments.",
+                "To check the patient's joint flexibility."
+            ],
+            correct: 1,
+            rationale: "Height and weight determine the patient's body surface area for safety in calculating pharmaceutical doses."
+        },
+
+        // --- Day 4: Infection Control, Safety, & Emergency Procedures ---
+        {
+            q: "A nurse technician is about to enter the room of a patient on Contact Precautions. Which piece of Personal Protective Equipment (PPE) is required at a minimum?",
+            options: [
+                "N95 respirator and goggles.",
+                "Gown and gloves.",
+                "Surgical mask and shoe covers.",
+                "No PPE is needed if the technician does not touch the patient."
+            ],
+            correct: 1,
+            rationale: "Contact Precautions require a gown and gloves to prevent the transmission of microorganisms through direct or indirect contact."
+        },
+        {
+            q: "Which of the following is the correct sequence for donning (putting on) PPE as recommended by standard healthcare guidelines?",
+            options: [
+                "Gloves, Gown, Mask, Goggles.",
+                "Gown, Mask, Goggles, Gloves.",
+                "Mask, Gloves, Gown, Goggles.",
+                "Goggles, Gloves, Mask, Gown."
+            ],
+            correct: 1,
+            rationale: "The standard sequence starts with the largest items (gown) and proceeds to the mask/goggles, finishing with the gloves last."
+        },
+        {
+            q: "A nurse technician accidentally sticks themselves with a needle used for a patient’s blood draw. What is the first action the technician should take?",
+            options: [
+                "Complete an incident report immediately.",
+                "Wash the site thoroughly with soap and water.",
+                "Ask the patient if they have any infectious diseases.",
+                "Put a bandage on it and finish the shift."
+            ],
+            correct: 1,
+            rationale: "Washing the injured site immediately with soap and water is the initial basic first-aid measure after an exposure."
+        },
+        {
+            q: "The technician is caring for a patient with a known Airborne infection, such as Tuberculosis (TB). What specific requirement must be met for the patient's room?",
+            options: [
+                "The door must remain open at all times for ventilation.",
+                "The room must have negative pressure and the door must stay closed.",
+                "The room must be carpeted to reduce the spread of dust.",
+                "No special room is required as long as the patient wears a mask."
+            ],
+            correct: 1,
+            rationale: "Airborne precautions require an Airborne Infection Isolation Room (AIIR) with negative pressure and a closed door to prevent the spread of droplet nuclei."
+        },
+        {
+            q: "A patient requires standard suctioning of their airway. What is the maximum duration for a single suction pass to avoid hypoxemia?",
+            options: [
+                "5 seconds",
+                "10 to 15 seconds",
+                "30 seconds",
+                "1 minute"
+            ],
+            correct: 1,
+            rationale: "Prolonged suctioning removes oxygen from the airway. Limiting the pass to 10-15 seconds helps prevent hypoxia."
+        },
+        {
+            q: "A patient is having a tonic-clonic seizure. Which of the following actions should the nurse technician take?",
+            options: [
+                "Restrain the patient's limbs to prevent them from moving.",
+                "Place their fingers in the patient's mouth to keep the airway open.",
+                "Clear the area and place a pillow under the patient's head.",
+                "Leave the room to find the primary nurse."
+            ],
+            correct: 2,
+            rationale: "Protecting the patient from hard objects and maintaining head alignment is the standard safety measure."
+        },
+        {
+            q: "When should the nurse technician perform the 'Time-Out' safety procedure in a procedural setting?",
+            options: [
+                "After the procedure is completed and documented.",
+                "Immediately before starting the procedure to verify the correct patient, site, and side.",
+                "Only when the patient requests pain medication.",
+                "At the start of the daily shift."
+            ],
+            correct: 1,
+            rationale: "The 'Time-Out' is a final, universal check to prevent wrong-site or wrong-patient errors."
+        },
+        {
+            q: "The nurse technician is preparing a patient's room. What is the most appropriate method for cleaning contaminated, non-critical equipment (like a bedside table)?",
+            options: [
+                "Using high-level heat sterilization in an autoclave.",
+                "Wiping with an approved hospital-grade disinfectant.",
+                "Wiping with dry, sterile gauze.",
+                "Running it under cold tap water."
+            ],
+            correct: 1,
+            rationale: "Non-critical items that touch intact skin require cleaning with an intermediate- or low-level disinfectant."
+        },
+        {
+            q: "You are caring for a patient on Neutropenic (Protective) Precautions. Which action is appropriate?",
+            options: [
+                "Allowing visitors with active colds as long as they wear a surgical mask.",
+                "Bringing fresh, unwashed plants into the patient's room.",
+                "Excluding fresh fruits and vegetables from the patient's meal tray.",
+                "Using a shared vital sign machine without cleaning it first."
+            ],
+            correct: 2,
+            rationale: "Neutropenic precautions are meant to protect the patient from external infections. Fresh fruits, vegetables, and flowers can carry microbes."
+        },
+        {
+            q: "Which of the following is considered a 'sharps' hazard and must be placed in a puncture-resistant container?",
+            options: [
+                "Used gauze pads stained with dried blood.",
+                "A broken medication glass ampoule.",
+                "Plastic patient cups.",
+                "Clean plastic wrappers."
+            ],
+            correct: 1,
+            rationale: "Glass ampoules, needles, and blades are sharp and must go into the designated sharps bin."
+        },
+        {
+            q: "When a chemical splash occurs and gets into a nurse technician's eye, what is the initial response?",
+            options: [
+                "Blink rapidly and wipe the eye with an alcohol swab.",
+                "Flush the eye immediately at the eyewash station with clean water for at least 15 minutes.",
+                "Report to the manager before washing.",
+                "Cover the eye tightly with a patch."
+            ],
+            correct: 1,
+            rationale: "Immediate, prolonged flushing limits chemical damage to the cornea."
+        },
+        {
+            q: "When washing hands with an alcohol-based hand rub, the technician should rub their hands until:",
+            options: [
+                "The hands feel slightly damp.",
+                "The hands are completely dry.",
+                "The product begins to smell strongly.",
+                "Ten seconds have passed."
+            ],
+            correct: 1,
+            rationale: "Friction and evaporation ensure the product is effective against pathogens."
+        },
+        {
+            q: "Which of the following is an example of a healthcare-associated infection (HAI)?",
+            options: [
+                "An infected surgical wound that develops three days after an operation.",
+                "An influenza infection the patient had before admission.",
+                "A broken bone sustained from an auto accident.",
+                "A rash present at the time of patient intake."
+            ],
+            correct: 0,
+            rationale: "HAIs are infections that patients get while receiving treatment for medical or surgical conditions."
+        },
+        {
+            q: "A nurse technician needs to transport a patient with an airborne infection out of the room for a diagnostic test. What should the patient wear?",
+            options: [
+                "An N95 respirator.",
+                "A standard surgical mask.",
+                "Gloves.",
+                "No mask is required if the patient is not coughing."
+            ],
+            correct: 1,
+            rationale: "Placing a surgical mask on the infectious patient traps the microbes at the source and protects the environment."
+        },
+        {
+            q: "If a blood spill occurs on the floor, what is the safest sequence for the nurse technician to manage it?",
+            options: [
+                "Wipe it with a dry tissue, then spray with water.",
+                "Put on gloves, apply an appropriate disinfectant, let it sit for the required contact time, and clean it up using proper tools.",
+                "Walk away and ask the janitor to handle it without gloves.",
+                "Use the regular mop."
+            ],
+            correct: 1,
+            rationale: "Standard procedures require personal protection and adequate contact time for the disinfectant to kill pathogens."
+        },
+        {
+            q: "Which of the following is the final step when removing (doffing) disposable gloves?",
+            options: [
+                "Wipe the gloved hands with an alcohol pad.",
+                "Pinch and peel the second glove off from the inside, so the first glove remains contained inside it.",
+                "Pull the glove off from the fingertips while touching the outer surface.",
+                "Cut the gloves off with scissors."
+            ],
+            correct: 1,
+            rationale: "Pulling inside-out and holding it in the opposite gloved hand keeps contaminated surfaces on the inside."
+        },
+        {
+            q: "When applying a mechanical restraint, which clinical parameter must the nurse technician check frequently?",
+            options: [
+                "The temperature of the patient's room.",
+                "The patient's capillary refill, skin color, and circulation distal to the restraint.",
+                "The patient's family history.",
+                "The weight of the patient."
+            ],
+            correct: 1,
+            rationale: "Restraints can restrict circulation, making circulatory checks a high priority."
+        },
+        {
+            q: "You are preparing to assist a nurse with an invasive procedure. After completing a surgical scrub, what is the proper way to dry your hands?",
+            options: [
+                "Use a clean, non-sterile paper towel.",
+                "Use a sterile towel, working from the fingers to the elbows.",
+                "Rub your hands against your uniform.",
+                "Let them air dry for five minutes."
+            ],
+            correct: 1,
+            rationale: "Sterility must be maintained after a surgical scrub."
+        },
+        {
+            q: "A patient's visitor appears to be feeling unwell and suddenly faints in the hallway. What is the first action the technician should take?",
+            options: [
+                "Call the physician to the hallway immediately.",
+                "Ensure the scene is safe and check for the visitor's responsiveness.",
+                "Offer the visitor a large cup of coffee.",
+                "Move the visitor without checking their physical status."
+            ],
+            correct: 1,
+            rationale: "Assessing responsiveness and ensuring the area is safe are fundamental emergency actions."
+        },
+        {
+            q: "When cleaning a reusable blood pressure cuff, the technician notes that it is visibly soiled with body fluids. What level of decontamination is required?",
+            options: [
+                "Low-level dusting.",
+                "Cleaning with soap and water followed by a hospital-grade disinfectant.",
+                "Sterilization in an autoclave.",
+                "No special action is required."
+            ],
+            correct: 1,
+            rationale: "Visible body fluids must be removed prior to applying a disinfectant to prevent cross-contamination."
+        },
+        {
+            q: "Which item should be disposed of in a yellow biohazard bag?",
+            options: [
+                "An empty, clean water pitcher.",
+                "Soiled dressing saturated with body exudate.",
+                "A disposable food tray wrapper.",
+                "An unused clean glove."
+            ],
+            correct: 1,
+            rationale: "Items heavily saturated with infectious body fluids require biohazard containment."
+        },
+        {
+            q: "When utilizing an electrical bed, a nurse technician should be vigilant about electrical safety. Which behavior is unsafe?",
+            options: [
+                "Reporting a damaged cord to maintenance.",
+                "Running the power cord under the bed's heavy wheel or foot pedal.",
+                "Plugging the bed into the designated red emergency outlet.",
+                "Keeping the control pendant clean."
+            ],
+            correct: 1,
+            rationale: "Placing cords under heavy objects can crush the insulation and create a fire or electrocution hazard."
+        },
+        {
+            q: "When a nurse technician is uncertain about performing a clinical task, what is the safest professional response?",
+            options: [
+                "Guess the correct procedure and try to finish the shift.",
+                "Ask a colleague for help and perform the task without documentation.",
+                "Acknowledge the boundary, stop, and consult the supervising nurse.",
+                "Tell the patient that the task is unimportant."
+            ],
+            correct: 2,
+            rationale: "A nurse technician must operate within their defined scope of practice and seek clarification when unsure."
+        },
+        {
+            q: "The hospital's safety committee reviews an incident report regarding a patient's fall. What is the primary purpose of this process?",
+            options: [
+                "To assign blame to the staff member involved.",
+                "To punish the nurse in charge.",
+                "To identify system failures and improve processes to prevent future incidents.",
+                "To increase the cost of insurance."
+            ],
+            correct: 2,
+            rationale: "Incident reports are quality improvement tools, not punitive measures."
+        },
+        {
+            q: "A fire breaks out in the utility room. The first action in the RACE protocol is to Rescue. What does this require?",
+            options: [
+                "Extinguish the fire immediately.",
+                "Pull the fire alarm box.",
+                "Move any patients or staff in the immediate danger zone to a safe location.",
+                "Close the doors and windows."
+            ],
+            correct: 2,
+            rationale: "The 'Rescue' step requires getting people out of harm's way before containing or attempting to extinguish the fire."
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let participantName = "";
+
+    function startExam() {
+        const nameInput = document.getElementById('user-name').value.trim();
+        if (!nameInput) {
+            alert("Please enter your name to start the exam.");
+            return;
+        }
+        
+        participantName = nameInput;
+        document.getElementById('welcome-screen').style.display = 'none';
+        document.getElementById('progress-container').style.display = 'block';
+        
+        initQuiz();
+        document.querySelectorAll('.question-card')[0].classList.add('active');
+    }
+
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        questions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = `question-card`;
+            card.id = `q-card-${index}`;
+            card.innerHTML = `
+                <h3>Question ${index + 1} of ${questions.length}</h3>
+                <p>${q.q}</p>
+                ${q.options.map((opt, i) => `<div class="option" onclick="selectOption(${index}, ${i}, this)">${opt}</div>`).join('')}
+                <div class="rationale" id="rationale-${index}"><strong>Rationale:</strong> ${q.rationale}</div>
+                <button class="btn-nav" id="next-btn-${index}" onclick="nextQuestion()" style="display:none">Next Question</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function selectOption(qIndex, oIndex, element) {
+        const card = document.getElementById(`q-card-${qIndex}`);
+        const options = card.querySelectorAll('.option');
+        
+        if (card.querySelector('.selected')) return;
+
+        element.classList.add('selected');
+        const rationale = card.querySelector(`#rationale-${qIndex}`);
+        
+        if (oIndex === questions[qIndex].correct) {
+            score++;
+            element.style.backgroundColor = "#27ae60";
+            element.style.color = "white";
+        } else {
+            element.style.backgroundColor = "#e74c3c";
+            element.style.color = "white";
+            options[questions[qIndex].correct].style.backgroundColor = "#27ae60";
+            options[questions[qIndex].correct].style.color = "white";
+        }
+
+        rationale.style.display = 'block';
+        document.getElementById(`next-btn-${qIndex}`).style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        const cards = document.querySelectorAll('.question-card');
+        cards[currentQuestionIndex].classList.remove('active');
+        currentQuestionIndex++;
+
+        updateProgress();
+
+        if (currentQuestionIndex < questions.length) {
+            cards[currentQuestionIndex].classList.add('active');
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const percent = (currentQuestionIndex / questions.length) * 100;
+        document.getElementById('progress-bar').style.width = percent + '%';
+    }
+
+    function showResults() {
+        document.getElementById('progress-container').style.display = 'none';
+        const results = document.getElementById('results-screen');
+        results.style.display = 'block';
+        
+        document.getElementById('candidate-name').innerHTML = `Candidate: <strong>${participantName}</strong>`;
+        document.getElementById('score-text').innerText = `You scored ${score} out of ${questions.length}`;
+    }
+</script>
+</body>
+</html>
